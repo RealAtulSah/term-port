@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atul Sah | Computer Teacher & Full Stack Developer</title>
+  
+  <!-- SEO & Social Meta Tags -->
+  <meta name="description" content="Welcome to Atul-OS v4.0, the interactive sci-fi terminal portfolio of Atul Sah - Computer Science Faculty at B.N. College and expert Full Stack Developer.">
+  <meta name="keywords" content="Atul Sah, Computer Teacher, Full Stack Developer, React, Node.js, B.N. College, Patna University, Portfolo, Terminal Website, Cyberpunk Portfolio">
+  <meta name="author" content="Atul Sah">
+  <meta property="og:title" content="Atul Sah | Computer Science Educator & Full Stack Developer">
+  <meta property="og:description" content="Step into a futuristic, interactive operating system terminal showcasing full-stack projects, teaching milestones, and retro cyberpunk aesthetics.">
+  <meta property="og:type" content="website">
+  
+  <!-- Favicon placeholder (can fall back gracefully) -->
+  <link rel="icon" type="image/png" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💻</text></svg>">
+
+  <!-- Core Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Futuristic OS Bootloader Overlay -->
+  <div id="bootloader-overlay">
+    <div class="boot-box">
+      <div class="boot-title">QUANTUM BOOT PROTOCOL v4.0.8</div>
+      <div class="boot-logs" id="boot-log-container">
+        <!-- JavaScript will inject dynamic boot loaders here -->
+      </div>
+      <div class="boot-progress-container">
+        <div class="boot-progress-label">
+          <span>CALIBRATING INTERFACE RESONANCE</span>
+          <span id="boot-percent">0%</span>
+        </div>
+        <div class="boot-progress-bar">
+          <div class="boot-progress-fill" id="boot-progress-fill-bar"></div>
+        </div>
+      </div>
+      <button class="boot-button" id="boot-launch-btn">INITIALIZE NEURAL CONNECT</button>
+    </div>
+  </div>
+
+  <!-- Retro CRT TV Tube Screen Filter Wraps Everything -->
+  <div class="screen" id="screen-root">
+    
+    <!-- Cyber Grid background -->
+    <div class="cyber-grid"></div>
+    
+    <!-- Matrix Particle rain Background Canvas -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Top OS System Status Bar -->
+    <header class="status-bar">
+      <div class="brand">
+        <span class="brand-icon">⚡</span>
+        <span class="brand-name">ATUL-OS v4.0</span>
+      </div>
+      <div class="ticker" id="system-ticker">
+        INITIALIZING CORE QUANTUM INTERFACE... SECURE PROTOCOL ACTIVE...
+      </div>
+      <div class="clock-container">
+        <!-- Quick Theme Swapper Nodes -->
+        <div class="theme-selector-bar" title="Switch OS Color Theme">
+          <div class="theme-btn-node cyan" onclick="OS.setTheme('cyan')"></div>
+          <div class="theme-btn-node green" onclick="OS.setTheme('green')"></div>
+          <div class="theme-btn-node amber" onclick="OS.setTheme('amber')"></div>
+          <div class="theme-btn-node magenta" onclick="OS.setTheme('magenta')"></div>
+        </div>
+        <span class="connection-status">
+          <span class="connection-dot"></span>
+          <span>ONLINE</span>
+        </span>
+        <span id="system-clock">00:00:00 AM</span>
+      </div>
+    </header>
+
+    <!-- Desktop Icons & Work Area -->
+    <main class="desktop" id="desktop-workspace">
+      
+      <!-- Desktop Icon Shortcuts -->
+      <div class="desktop-shortcuts">
+        <button class="shortcut" onclick="OS.openWindow('terminal')">
+          <div class="shortcut-icon">📂</div>
+          <span class="shortcut-label">system.sh</span>
+        </button>
+        <button class="shortcut" onclick="OS.openWindow('about')">
+          <div class="shortcut-icon">👤</div>
+          <span class="shortcut-label">bio.txt</span>
+        </button>
+        <button class="shortcut" onclick="OS.openWindow('projects')">
+          <div class="shortcut-icon">⚔️</div>
+          <span class="shortcut-label">projects.bin</span>
+        </button>
+        <button class="shortcut" onclick="OS.openWindow('skills')">
+          <div class="shortcut-icon">📊</div>
+          <span class="shortcut-label">skills.sys</span>
+        </button>
+        <button class="shortcut" onclick="OS.openWindow('experience')">
+          <div class="shortcut-icon">📜</div>
+          <span class="shortcut-label">timeline.log</span>
+        </button>
+        <button class="shortcut" onclick="OS.openWindow('contact')">
+          <div class="shortcut-icon">📬</div>
+          <span class="shortcut-label">comms.exe</span>
+        </button>
+      </div>
+
+      <!-- Floating Glassmorphic Windows Container -->
+      <div id="windows-container">
+
+        <!-- 1. TERMINAL WINDOW -->
+        <div id="win-terminal" class="window active show" style="top: 80px; left: 160px; width: 680px; height: 420px;">
+          <div class="window-titlebar">
+            <div class="window-title">
+              <span>🤖</span>
+              <span>bash - atulsah@quantum: ~ (system.sh)</span>
+            </div>
+            <div class="window-controls">
+              <button class="control-btn minimize" onclick="OS.minimizeWindow('terminal')" title="Minimize"></button>
+              <button class="control-btn maximize" onclick="OS.toggleMaximize('terminal')" title="Maximize"></button>
+              <button class="control-btn close" onclick="OS.closeWindow('terminal')" title="Close"></button>
+            </div>
+          </div>
+          <div class="window-content" style="padding: 0; background: rgba(1, 3, 10, 0.95);">
+            <div class="terminal-container">
+              <div class="terminal-output" id="terminal-output-box">
+                <!-- Startup messages will be animated here -->
+              </div>
+              <div class="terminal-prompt-container">
+                <span class="terminal-prompt-symbol">guest@atul-os:~$</span>
+                <div class="cursor-wrapper">
+                  <input type="text" class="terminal-input" id="cli-input-field" autocomplete="off" spellcheck="false" autofocus>
+                  <span class="terminal-autocomplete" id="autocomplete-suggestion"></span>
+                  <span class="custom-cursor" id="custom-cli-cursor"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. ABOUT ME WINDOW -->
+        <div id="win-about" class="window" style="top: 100px; left: 240px; width: 600px; height: 400px;">
+          <div class="window-titlebar">
+            <div class="window-title">
+              <span>👤</span>
+              <span>bio.txt - Decrypted Reader</span>
+            </div>
+            <div class="window-controls">
+              <button class="control-btn minimize" onclick="OS.minimizeWindow('about')"></button>
+              <button class="control-btn maximize" onclick="OS.toggleMaximize('about')"></button>
+              <button class="control-btn close" onclick="OS.closeWindow('about')"></button>
+            </div>
+          </div>
+          <div class="window-content">
+            <div style="display: flex; flex-direction: column; gap: 20px;">
+              <h2 class="glitch-text" data-text="ATUL SAH" style="font-size: 2rem; color: var(--primary-glow); font-weight: 900; letter-spacing: 1px;">ATUL SAH</h2>
+              <h4 style="font-family: var(--font-mono); color: var(--accent-glow); margin-top: -10px;">COMPUTER SCIENCE FACULTY &amp; FULL STACK DEVELOPER</h4>
+              <div style="border-left: 2px solid var(--primary-glow); padding-left: 15px; font-style: italic; color: #94a3b8; line-height: 1.6;">
+                "A full-stack developer and computer science educator with a passion for building elegant solutions and making complex topics accessible."
+              </div>
+              <p style="line-height: 1.7; color: #cbd5e1;">
+                I’m Atul — a full-stack developer with a passion for teaching. I teach students the basics of computer science in a simple, practical, and entertaining manner along with students' ability to develop entire full-stack web applications to solve real world problems.
+              </p>
+              <p style="line-height: 1.7; color: #cbd5e1;">
+                I'm a one-man stack, building clean, responsive frontends, effective backend services and well-tested, solid databases. Here is a list of my tech stack: JavaScript, Node.js, React, Express, MongoDB and whatever else the project demands.
+              </p>
+              <p style="line-height: 1.7; color: #cbd5e1;">
+                The one thing that makes me unique is that I’m not only a coder, I’m also a teacher. That opens the door for me to excel in writing clean, well-documented code and rephrasing complex ideas to be simple.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. PROJECTS WINDOW -->
+        <div id="win-projects" class="window" style="top: 120px; left: 200px; width: 650px; height: 420px;">
+          <div class="window-titlebar">
+            <div class="window-title">
+              <span>⚔️</span>
+              <span>projects.bin - System Repositories</span>
+            </div>
+            <div class="window-controls">
+              <button class="control-btn minimize" onclick="OS.minimizeWindow('projects')"></button>
+              <button class="control-btn maximize" onclick="OS.toggleMaximize('projects')"></button>
+              <button class="control-btn close" onclick="OS.closeWindow('projects')"></button>
+            </div>
+          </div>
+          <div class="window-content">
+            <div class="projects-grid">
+              <!-- Project 1 -->
+              <div class="project-card">
+                <h3>Plant Diseases Detector</h3>
+                <p class="project-desc">A machine learning model trained to identify various plant diseases from leaf images, aiding in early detection and treatment.</p>
+                <div class="project-tech">
+                  <span class="tech-tag">Python</span>
+                  <span class="tech-tag">TensorFlow</span>
+                  <span class="tech-tag">Machine Learning</span>
+                </div>
+              </div>
+              <!-- Project 2 -->
+              <div class="project-card">
+                <h3>Fake News Detector</h3>
+                <p class="project-desc">A system that uses Natural Language Processing and TF-IDF vectorization to classify news articles as genuine or fake.</p>
+                <div class="project-tech">
+                  <span class="tech-tag">Python</span>
+                  <span class="tech-tag">Flask</span>
+                  <span class="tech-tag">TF-IDF</span>
+                  <span class="tech-tag">NLP</span>
+                </div>
+              </div>
+              <!-- Project 3 -->
+              <div class="project-card">
+                <h3>Vistredge Site</h3>
+                <p class="project-desc">The official corporate site for Vistredge, an enterprise specializing in financial analytics, marketing consulting, and web dev.</p>
+                <div class="project-tech">
+                  <span class="tech-tag">HTML</span>
+                  <span class="tech-tag">CSS</span>
+                  <span class="tech-tag">JavaScript</span>
+                  <span class="tech-tag">PHP</span>
+                </div>
+              </div>
+              <!-- Project 4 -->
+              <div class="project-card">
+                <h3>Expenses Tracker Android</h3>
+                <p class="project-desc">An Android application built to help users monitor, categorize, and visually manage their daily income and expenses.</p>
+                <div class="project-tech">
+                  <span class="tech-tag">React Native</span>
+                  <span class="tech-tag">Android Studio</span>
+                  <span class="tech-tag">Redux</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. SKILLS WINDOW -->
+        <div id="win-skills" class="window" style="top: 140px; left: 280px; width: 560px; height: 380px;">
+          <div class="window-titlebar">
+            <div class="window-title">
+              <span>📊</span>
+              <span>skills.sys - Core Matrix Nodes</span>
+            </div>
+            <div class="window-controls">
+              <button class="control-btn minimize" onclick="OS.minimizeWindow('skills')"></button>
+              <button class="control-btn maximize" onclick="OS.toggleMaximize('skills')"></button>
+              <button class="control-btn close" onclick="OS.closeWindow('skills')"></button>
+            </div>
+          </div>
+          <div class="window-content">
+            <div style="margin-bottom: 20px;">
+              <h3 style="color: var(--secondary-glow); font-family: var(--font-mono); font-size: 1rem; border-bottom: 1px solid rgba(16, 185, 129, 0.2); padding-bottom: 5px; margin-bottom: 15px;">TECHNICAL CAPABILITIES</h3>
+            </div>
+            <div class="skills-matrix">
+              <div class="skill-node">
+                <div class="skill-icon-placeholder">JS</div>
+                <span class="skill-name">JavaScript</span>
+              </div>
+              <div class="skill-node">
+                <div class="skill-icon-placeholder">TS</div>
+                <span class="skill-name">TypeScript</span>
+              </div>
+              <div class="skill-node">
+                <div class="skill-icon-placeholder">RE</div>
+                <span class="skill-name">React</span>
+              </div>
+              <div class="skill-node">
+                <div class="skill-icon-placeholder">NX</div>
+                <span class="skill-name">Next.js</span>
+              </div>
+              <div class="skill-node">
+                <div class="skill-icon-placeholder">ND</div>
+                <span class="skill-name">Node.js</span>
+              </div>
+              <div class="skill-node">
+                <div class="skill-icon-placeholder">TW</div>
+                <span class="skill-name">Tailwind CSS</span>
+              </div>
+              <div class="skill-node">
+                <div class="skill-icon-placeholder">FM</div>
+                <span class="skill-name">Framer Motion</span>
+              </div>
+              <div class="skill-node">
+                <div class="skill-icon-placeholder">DB</div>
+                <span class="skill-name">SQL &amp; NoSQL</span>
+              </div>
+              <div class="skill-node">
+                <div class="skill-icon-placeholder">PY</div>
+                <span class="skill-name">Python</span>
+              </div>
+              <div class="skill-node">
+                <div class="skill-icon-placeholder">RN</div>
+                <span class="skill-name">React Native</span>
+              </div>
+              <div class="skill-node">
+                <div class="skill-icon-placeholder">ML</div>
+                <span class="skill-name">Machine Learning</span>
+              </div>
+              <div class="skill-node">
+                <div class="skill-icon-placeholder">GT</div>
+                <span class="skill-name">Git &amp; GitHub</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. EXPERIENCE WINDOW -->
+        <div id="win-experience" class="window" style="top: 90px; left: 220px; width: 620px; height: 420px;">
+          <div class="window-titlebar">
+            <div class="window-title">
+              <span>📜</span>
+              <span>timeline.log - Chronological Timeline</span>
+            </div>
+            <div class="window-controls">
+              <button class="control-btn minimize" onclick="OS.minimizeWindow('experience')"></button>
+              <button class="control-btn maximize" onclick="OS.toggleMaximize('experience')"></button>
+              <button class="control-btn close" onclick="OS.closeWindow('experience')"></button>
+            </div>
+          </div>
+          <div class="window-content">
+            <div class="timeline">
+              <!-- Node 1 -->
+              <div class="timeline-item">
+                <div class="timeline-node"></div>
+                <span class="timeline-badge">FACULTY</span>
+                <div class="timeline-header">
+                  <span class="timeline-title">Faculty - Computer Science</span>
+                  <span class="timeline-institution">@ B. N. College</span>
+                  <div class="timeline-date">July 2025 - Present</div>
+                </div>
+                <p class="timeline-desc">Teaching computer science subjects to undergraduate students. Developing comprehensive curriculum structures, preparing/delivering academic lectures, and mentoring students in academic growth and technical career alignment.</p>
+              </div>
+              <!-- Node 2 -->
+              <div class="timeline-item">
+                <div class="timeline-node"></div>
+                <span class="timeline-badge">DEVELOPMENT</span>
+                <div class="timeline-header">
+                  <span class="timeline-title">Full Stack Developer</span>
+                  <span class="timeline-institution">@ Freelance</span>
+                  <div class="timeline-date">Feb 2025 - Present</div>
+                </div>
+                <p class="timeline-desc">Architecting custom web applications, specialized in launching sleek interactive client frontends using React/TypeScript alongside modular database endpoints backed by Node.js, Express, and MongoDB.</p>
+              </div>
+              <!-- Node 3 -->
+              <div class="timeline-item">
+                <div class="timeline-node"></div>
+                <span class="timeline-badge">EDUCATION</span>
+                <div class="timeline-header">
+                  <span class="timeline-title">Master of Computer Applications</span>
+                  <span class="timeline-institution">@ Patna University</span>
+                  <div class="timeline-date">2023 - 2025</div>
+                </div>
+                <p class="timeline-desc">Pursued advanced software theories, network databases, algorithm structures, and systems project planning with a focus on robust software engineering architectures.</p>
+              </div>
+              <!-- Node 4 -->
+              <div class="timeline-item">
+                <div class="timeline-node"></div>
+                <span class="timeline-badge">TEACHING</span>
+                <div class="timeline-header">
+                  <span class="timeline-title">Teaching Assistant</span>
+                  <span class="timeline-institution">@ Commerce Insights</span>
+                  <div class="timeline-date">Feb 2024 - Nov 2024</div>
+                </div>
+                <p class="timeline-desc">Aided in training CA aspirants on computer basics. Prepared tailored study materials for non-technical candidates, delivered direct classroom instruction, resolved computer fundamental queries, and trained students on Office suites.</p>
+              </div>
+              <!-- Node 5 -->
+              <div class="timeline-item">
+                <div class="timeline-node"></div>
+                <span class="timeline-badge">EDUCATION</span>
+                <div class="timeline-header">
+                  <span class="timeline-title">Bachelor of Computer Applications</span>
+                  <span class="timeline-institution">@ Patna University</span>
+                  <div class="timeline-date">2020 - 2023</div>
+                </div>
+                <p class="timeline-desc">Established core roots in programming, structured query databases, and system networks, laying an elite foundational platform for software design.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. CONTACT WINDOW -->
+        <div id="win-contact" class="window" style="top: 150px; left: 190px; width: 550px; height: 420px;">
+          <div class="window-titlebar">
+            <div class="window-title">
+              <span>📬</span>
+              <span>comms.exe - Encrypted Portal</span>
+            </div>
+            <div class="window-controls">
+              <button class="control-btn minimize" onclick="OS.minimizeWindow('contact')"></button>
+              <button class="control-btn maximize" onclick="OS.toggleMaximize('contact')"></button>
+              <button class="control-btn close" onclick="OS.closeWindow('contact')"></button>
+            </div>
+          </div>
+          <div class="window-content">
+            <div class="contact-form-container">
+              <h3 style="color: var(--primary-glow); font-family: var(--font-mono); font-size: 0.95rem; text-align: center; margin-bottom: 5px;">ESTABLISHING CORRESPONDENCE</h3>
+              
+              <div class="form-group">
+                <label for="contact-name">Sender Alias</label>
+                <input type="text" id="contact-name" class="form-input" placeholder="e.g. USER_ALPHA">
+              </div>
+              
+              <div class="form-group">
+                <label for="contact-email">Comms Address (Email)</label>
+                <input type="email" id="contact-email" class="form-input" placeholder="e.g. user@quantum.net">
+              </div>
+              
+              <div class="form-group">
+                <label for="contact-msg">Transmission Content</label>
+                <textarea id="contact-msg" class="form-input" placeholder="Compose message here..."></textarea>
+              </div>
+              
+              <button class="form-btn" id="send-comms-btn">Send Secure Transmission</button>
+              
+              <div class="decrypted-links">
+                <a href="https://www.linkedin.com/in/realatulsah/" target="_blank" class="cyber-link-btn">
+                  <span>🔗</span> LinkedIn
+                </a>
+                <a href="https://t.me/realatulsah" target="_blank" class="cyber-link-btn">
+                  <span>✈️</span> Telegram
+                </a>
+                <a href="https://www.instagram.com/realatulsah/" target="_blank" class="cyber-link-btn">
+                  <span>📸</span> Instagram
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Real-time HUD Performance Panel (Right Side) -->
+      <aside class="hud-panel">
+        <h4>System Metrics</h4>
+        
+        <div class="hud-stat-row">
+          <span class="hud-stat-label">CPU LOAD</span>
+          <span class="hud-stat-value" id="hud-cpu-load">12%</span>
+        </div>
+        <div class="hud-progress-bar">
+          <div class="hud-progress-fill" id="hud-cpu-fill" style="width: 12%"></div>
+        </div>
+        
+        <div class="hud-stat-row" style="margin-top: 12px;">
+          <span class="hud-stat-label">RAM ALLOC</span>
+          <span class="hud-stat-value" id="hud-ram-load">4.2 GB</span>
+        </div>
+        <div class="hud-progress-bar">
+          <div class="hud-progress-fill" id="hud-ram-fill" style="width: 42%; background: var(--secondary-glow); box-shadow: 0 0 10px var(--secondary-glow);"></div>
+        </div>
+        
+        <div class="hud-stat-row" style="margin-top: 12px;">
+          <span class="hud-stat-label">SHELL LOAD</span>
+          <span class="hud-stat-value">STABLE</span>
+        </div>
+        
+        <div class="hud-stat-row" style="margin-top: 12px;">
+          <span class="hud-stat-label">HOST LOCATION</span>
+          <span class="hud-stat-value">PATNA, IND</span>
+        </div>
+      </aside>
+
+    </main>
+
+    <!-- UI Sound Synthesizer Active Toggle Widget -->
+    <div class="audio-toggle-widget on" id="synth-audio-widget" onclick="SoundSynth.toggleSound()">
+      <span class="audio-toggle-icon" id="audio-widget-icon">🔊</span>
+      <span class="audio-toggle-label" id="audio-widget-label">SOUNDS: ON</span>
+    </div>
+
+    <!-- Centered Dock Menu (Footer Bar) -->
+    <footer class="dock-container">
+      <div class="dock-icon open" onclick="OS.openWindow('terminal')" data-tooltip="System Shell (system.sh)">
+        🖥️
+        <div class="dock-dot" id="dot-terminal"></div>
+      </div>
+      <div class="dock-icon" onclick="OS.openWindow('about')" data-tooltip="Biography (bio.txt)">
+        👤
+        <div class="dock-dot" id="dot-about"></div>
+      </div>
+      <div class="dock-icon" onclick="OS.openWindow('projects')" data-tooltip="Repository (projects.bin)">
+        ⚔️
+        <div class="dock-dot" id="dot-projects"></div>
+      </div>
+      <div class="dock-icon" onclick="OS.openWindow('skills')" data-tooltip="Matrix Nodes (skills.sys)">
+        📊
+        <div class="dock-dot" id="dot-skills"></div>
+      </div>
+      <div class="dock-icon" onclick="OS.openWindow('experience')" data-tooltip="Chronological Log (timeline.log)">
+        📜
+        <div class="dock-dot" id="dot-experience"></div>
+      </div>
+      <div class="dock-icon" onclick="OS.openWindow('contact')" data-tooltip="Encrypted Comms (comms.exe)">
+        📬
+        <div class="dock-dot" id="dot-contact"></div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Mobile warning layout -->
+  <div class="mobile-compatibility-alert" id="mobile-compat-box">
+    <div class="mobile-alert-icon">⚠️</div>
+    <div class="mobile-alert-title">Interface Alert</div>
+    <div class="mobile-alert-desc">
+      Atul-OS v4.0 is a highly dense sci-fi holographic terminal interface engineered for mouse controls and desktop screens.
+    </div>
+    <div class="mobile-alert-desc" style="color: var(--primary-glow); margin-top: -10px;">
+      Proceeding on mobile will spin up standard terminal viewports.
+    </div>
+    <button class="mobile-alert-btn" onclick="OS.bypassMobileWarning()">INITIALIZE INTERFACE</button>
+  </div>
+
+  <!-- Main Operating System JavaScript Logic -->
+  <script src="app.js"></script>
+</body>
+</html>
